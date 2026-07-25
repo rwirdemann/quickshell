@@ -46,5 +46,27 @@ ShellRoot {
                 }
             }
         }
+
+        Rectangle {
+            anchors.right: parent.right
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            width: label.implicitWidth + 12
+            height: 22
+            radius: 4
+            color: "#313244"
+
+            Text {
+                id: label
+                anchors.centerIn: parent
+                text: "eDP-1"
+                color: "#cdd6f4"
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: Hyprland.dispatch("dpms toggle eDP-1")
+            }
+        }
     }
 }
