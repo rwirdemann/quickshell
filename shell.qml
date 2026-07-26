@@ -14,7 +14,9 @@ ShellRoot {
         color: "#1e1e2e"
 
         RowLayout {
-            anchors.centerIn: parent
+            anchors.left: parent.left
+            anchors.leftMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
             spacing: 6
 
             Repeater {
