@@ -41,7 +41,7 @@ ShellRoot {
 
                     MouseArea {
                         anchors.fill: parent
-                        onClicked: Hyprland.dispatch("workspace " + wsId)
+                        onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + wsId + " })")
                     }
                 }
             }
@@ -65,7 +65,7 @@ ShellRoot {
 
             MouseArea {
                 anchors.fill: parent
-                onClicked: Hyprland.dispatch("dpms toggle eDP-1")
+                onClicked: Hyprland.dispatch("hl.dsp.dpms({ action = 'toggle', monitor = 'eDP-1' })")
             }
         }
     }
