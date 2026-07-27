@@ -55,25 +55,17 @@ ShellRoot {
                 }
             }
 
-            Rectangle {
-                anchors.right: parent.right
-                anchors.rightMargin: 8
-                anchors.verticalCenter: parent.verticalCenter
-                width: label.implicitWidth + 12
-                height: 22
-                radius: 4
-                color: "#313244"
+            Text {
+                anchors.centerIn: parent
+                color: "#cdd6f4"
+                font.pixelSize: 13
+                text: Qt.formatDateTime(new Date(), "hh:mm:ss")
 
-                Text {
-                    id: label
-                    anchors.centerIn: parent
-                    text: "eDP-1"
-                    color: "#cdd6f4"
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: Hyprland.dispatch("hl.dsp.dpms({ action = 'toggle', monitor = 'eDP-1' })")
+                Timer {
+                    interval: 1000
+                    running: true
+                    repeat: true
+                    onTriggered: parent.text = Qt.formatDateTime(new Date(), "hh:mm:ss")
                 }
             }
         }
