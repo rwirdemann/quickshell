@@ -4,70 +4,77 @@ import Quickshell
 import Quickshell.Hyprland
 
 ShellRoot {
-    PanelWindow {
-        anchors {
-            top: true
-            left: true
-            right: true
-        }
-        implicitHeight: 30
-        color: "#1e1e2e"
+    Variants {
+        model: Quickshell.screens
 
-        RowLayout {
-            anchors.left: parent.left
-            anchors.leftMargin: 8
-            anchors.verticalCenter: parent.verticalCenter
-            spacing: 6
+        PanelWindow {
+            required property var modelData
+            screen: modelData
 
-            Repeater {
-                model: 5
+            anchors {
+                top: true
+                left: true
+                right: true
+            }
+            implicitHeight: 30
+            color: "#1e1e2e"
 
-                delegate: Rectangle {
-                    required property int index
-                    property int wsId: index + 1
-                    property bool active: Hyprland.focusedMonitor
-                        && Hyprland.focusedMonitor.activeWorkspace
-                        && Hyprland.focusedMonitor.activeWorkspace.id === wsId
+            RowLayout {
+                anchors.left: parent.left
+                anchors.leftMargin: 8
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 6
 
-                    width: 28
-                    height: 22
-                    radius: 4
-                    color: active ? "#89b4fa" : "#313244"
+                Repeater {
+                    model: 5
 
-                    Text {
-                        anchors.centerIn: parent
-                        text: wsId
-                        color: active ? "#1e1e2e" : "#cdd6f4"
-                        font.bold: active
-                    }
+                    delegate: Rectangle {
+                        required property int index
+                        property int wsId: index + 1
+                        property bool active: Hyprland.focusedMonitor
+                            && Hyprland.focusedMonitor.activeWorkspace
+                            && Hyprland.focusedMonitor.activeWorkspace.id === wsId
 
-                    MouseArea {
-                        anchors.fill: parent
-                        onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + wsId + " })")
+                        width: 28
+                        height: 22
+                        radius: 4
+                        color: active ? "#89b4fa" : "#313244"
+
+                        Text {
+                            anchors.centerIn: parent
+                            text: wsId
+                            color: active ? "#1e1e2e" : "#cdd6f4"
+                            font.bold: active
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: Hyprland.dispatch("hl.dsp.focus({ workspace = " + wsId + " })")
+                        }
                     }
                 }
             }
-        }
 
-        Rectangle {
-            anchors.right: parent.right
-            anchors.rightMargin: 8
-            anchors.verticalCenter: parent.verticalCenter
-            width: label.implicitWidth + 12
-            height: 22
-            radius: 4
-            color: "#313244"
+            Rectangle {
+                anchors.right: parent.right
+                anchors.rightMargin: 8
+                anchors.verticalCenter: parent.verticalCenter
+                width: label.implicitWidth + 12
+                height: 22
+                radius: 4
+                color: "#313244"
 
-            Text {
-                id: label
-                anchors.centerIn: parent
-                text: "eDP-1"
-                color: "#cdd6f4"
-            }
+                Text {
+                    id: label
+                    anchors.centerIn: parent
+                    text: "eDP-1"
+                    color: "#cdd6f4"
+                }
 
-            MouseArea {
-                anchors.fill: parent
-                onClicked: Hyprland.dispatch("hl.dsp.dpms({ action = 'toggle', monitor = 'eDP-1' })")
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: Hyprland.dispatch("hl.dsp.dpms({ action = 'toggle', monitor = 'eDP-1' })")
+                }
             }
         }
     }
