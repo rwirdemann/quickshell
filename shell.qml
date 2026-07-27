@@ -59,13 +59,13 @@ ShellRoot {
                 anchors.centerIn: parent
                 color: "#cdd6f4"
                 font.pixelSize: 13
-                text: Qt.formatDateTime(new Date(), "hh:mm:ss")
+                text: Qt.formatDateTime(new Date(), "dd.MM.yyyy hh:mm")
 
                 Timer {
-                    interval: 1000
+                    interval: 60000
                     running: true
                     repeat: true
-                    onTriggered: parent.text = Qt.formatDateTime(new Date(), "hh:mm:ss")
+                    onTriggered: parent.text = Qt.formatDateTime(new Date(), "dd.MM.yyyy hh:mm")
                 }
             }
         }
